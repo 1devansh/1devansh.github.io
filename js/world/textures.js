@@ -226,14 +226,14 @@ function drawBadge(ctx, job, art) {
   roundRect(ctx, W / 2 - 46, 26, 92, 18, 9);
   ctx.fillStyle = '#c9c4b8';
   ctx.fill();
-  // plain ink band with the topic as text
+  // plain ink band with the company name as text
   ctx.fillStyle = '#1e2531';
   ctx.fillRect(0, 72, W, 128);
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.fillStyle = '#f2f0ea';
-  fitFont(ctx, job.topic, W - 80, 64, (s) => `700 ${s}px ${DISPLAY}`);
-  ctx.fillText(job.topic, W / 2, 138);
+  fitFont(ctx, job.company, W - 80, 64, (s) => `700 ${s}px ${DISPLAY}`);
+  ctx.fillText(job.company, W / 2, 138);
   // owl drawing (one per job), or a plain "D" tile until it loads
   const ps = 252, px = (W - ps) / 2, py = 228;
   ctx.save();
@@ -258,7 +258,10 @@ function drawBadge(ctx, job, art) {
   ctx.fillText('Devansh', W / 2, 560);
   ctx.fillStyle = '#3a4150';
   ctx.font = `500 34px ${BODY}`;
-  wrap(ctx, job.line, W - 120, 2).forEach((l, i) => ctx.fillText(l, W / 2, 640 + i * 44));
+  wrap(ctx, job.role, W - 100, 2).forEach((l, i) => ctx.fillText(l, W / 2, 628 + i * 42));
+  ctx.fillStyle = '#5b6170';
+  fitFont(ctx, job.dates, W - 70, 26, (s) => `400 ${s}px ${MONO}`);
+  ctx.fillText(job.dates, W / 2, 738);
   // thin ink rule at the bottom
   ctx.fillStyle = '#1e2531';
   ctx.fillRect(0, H - 22, W, 22);
@@ -330,7 +333,7 @@ function drawNote(ctx, text, bg) {
 }
 
 /* ---------------- phone ---------------- */
-const PHONE_ROWS = ['X', 'GitHub', 'Buy me a coffee'];
+const PHONE_ROWS = ['X', 'LinkedIn', 'GitHub', 'Buy me a coffee'];
 
 function drawPhone(ctx, contacts) {
   const W = 360, H = 760;
@@ -345,7 +348,7 @@ function drawPhone(ctx, contacts) {
   ctx.font = `600 34px ${MONO}`;
   ctx.fillStyle = '#e6eef6';
   ctx.fillText('Say hi', 26, 128);
-  const rowTop = 172, rowH = 178, gap = 18;
+  const rowTop = 166, rowH = 142, gap = 16;
   PHONE_ROWS.forEach((label, i) => {
     const c = contacts.find((x) => x.label === label) || { label, value: '' };
     const y = rowTop + i * rowH;
@@ -354,10 +357,10 @@ function drawPhone(ctx, contacts) {
     ctx.fill();
     ctx.fillStyle = '#9fd3ff';
     fitFont(ctx, label, W - 70, 30, (s) => `600 ${s}px ${MONO}`);
-    ctx.fillText(label, 34, y + 64);
+    ctx.fillText(label, 34, y + 54);
     ctx.fillStyle = '#8b9cb0';
     fitFont(ctx, c.value, W - 70, 22, (s) => `400 ${s}px ${MONO}`);
-    ctx.fillText(c.value, 34, y + 112);
+    ctx.fillText(c.value, 34, y + 94);
   });
 }
 

@@ -101,7 +101,7 @@ World channels per chapter (interpolated from the same conductor state): lamp in
 | hotspot (3D) | chapter where it is live | hover / focus | activate | DOM mirror |
 |---|---|---|---|---|
 | project tile on the monitor (one per live project) | `now` | tile lightens, cursor pointer, label underline | open the project link (new tab) | the project's link in the `now` section |
-| ID badge (Payments, Merchants, Trading) | `work` | badge lifts 0.6 cm and tilts toward camera | toggles its detail paragraph in the DOM (aria-expanded) | a button per job in the `work` section |
+| ID badge (Aspire, Paytm, Addepar) | `work` | badge lifts 0.6 cm and tilts toward camera | toggles its detail paragraph in the DOM (aria-expanded) | a button per job in the `work` section |
 | sticky note | `writing` | note lifts and flutters its curled corner | go to that piece on /writing/ | the list of pieces in the `writing` section |
 | tool tray item | `toolbox` | item rolls slightly, its group label highlights | none (decorative), highlights the matching DOM group | toolbox list |
 | coffee mug | `contact` | steam thickens | open Buy me a coffee (new tab) | Buy me a coffee link |
@@ -138,7 +138,7 @@ Voice rules: warm, short sentences, first person, sentence case, plain words, an
 
 ### 2 `work`, h2 "The day job"
 - p: "By day I work on backend systems where things really can't break."
-- Payments, Merchants, Trading: one short line and a few plain bullet points each, copied in `index.html`. No employer names, job titles, dates, countries or internal figures.
+- Aspire, Paytm, Addepar: job title, dates and bullet points each; the copy lives in `index.html`. The hotspot ids stay `badge:payments`, `badge:merchants` and `badge:trading`, matching the owl files.
 - Client work: "I've also built a nutrition store and gym platform in Django on AWS, where a loyalty system I designed lifted repeat purchases by 60%, and the auth and entitlements layer for a portfolio management system with Spring Security, Okta SSO and JWT."
 - p (quiet): "I'd rather build something simple that scales than something clever that breaks under pressure."
 
@@ -150,7 +150,7 @@ Voice rules: warm, short sentences, first person, sentence case, plain words, an
   - "Why I reach for jOOQ over Hibernate for read-heavy services", 12 Feb 2026 (`jooq-over-hibernate`)
   - "Tracking down a 200ms GC pause in a latency-sensitive service", 30 Jan 2026 (`gc-pause-debugging`)
   - "Java records as DTOs: the gotcha with Jackson and no-arg constructors", 18 Jan 2026 (`record-classes-dtos`)
-- Link: "All writing" → `/writing/`
+- Links: "All writing" → `/writing/`, "Medium" https://medium.com/@devanshsharma2099
 
 ### 4 `toolbox`, h2 "What's in the tray"
 - Languages and frameworks: Java, Python, Spring Boot, Django, Quarkus, Vert.x, Hibernate, jOOQ
@@ -164,7 +164,10 @@ Voice rules: warm, short sentences, first person, sentence case, plain words, an
 ### 5 `contact`, h2 "Say hi"
 - p: "X is the best way to reach me. I'm there most days, posting what I'm building. If something here helped you, you can buy me a coffee :)"
 - X: @1DevanshBuilds https://x.com/1DevanshBuilds
+- LinkedIn: https://linkedin.com/in/sharmadevansh (shown as "My profile")
 - GitHub: https://github.com/1devansh
+- Medium: https://medium.com/@devanshsharma2099 (shown as "My posts")
+- HackerRank: https://www.hackerrank.com/ds8611 (shown as "My profile")
 - Buy me a coffee: https://buymeacoffee.com/1devanshbuilds
 - Footer: "© 2026 Devansh"
 
@@ -173,7 +176,7 @@ Voice rules: warm, short sentences, first person, sentence case, plain words, an
 Mobile means `(max-width: 759.98px), (max-aspect-ratio: 1/1)` (CSS) and `isMobileViewport()` (camera.js, same query). The desk is the main thing on screen; text is a short caption and the detail opens on tap.
 
 - **Caption** (mobile with `data-webgl="ok"`): each chapter is 130svh tall and its `.copy` is `position: sticky` at the bottom. It shows the heading, the first line of copy and one row of chips; the rest of the copy stays in the DOM (the cards read it) but is hidden with CSS. Behind it: one bottom-up gradient from room dark, ending at the caption's top edge. A caption that leaves fades out before it climbs above the bottom 36% of the screen (dom.js `createCaptions`). The caption hides while a card is open.
-- **Chips**: real buttons built by inspect.js from the hotspot registry, one per object in the chapter (project names; Payments, Merchants, Trading, Client work; the short note titles; AI, Languages, Data, Cloud, Architecture; Phone, Mug), then the page link (All projects, All writing). On `#contact` the X, GitHub and Buy me a coffee links come first. Horizontal scroll with snap, 44 px tall, right-edge fade. Hidden everywhere else, so desktop tab order is unchanged. Focus returns to the chip when its card or the screen closes.
+- **Chips**: real buttons built by inspect.js from the hotspot registry, one per object in the chapter (project names; Aspire, Paytm, Addepar, Client work; the short note titles; AI, Languages, Data, Cloud, Architecture; Phone, Mug), then the page link (All projects, All writing). On `#contact` the contact links come first. Horizontal scroll with snap, 44 px tall, right-edge fade. Hidden everywhere else, so desktop tab order is unchanged. Focus returns to the chip when its card or the screen closes.
 - **Camera**: each chapter in chapters.js gives a view direction, a fov and the landmark as one or more world boxes. camera.js finds the distance and lens shift that fit the projected boxes into the free rectangle between the top bar and that chapter's measured caption (14 px side margin, 12 px top and bottom), on resize and after the fonts load. The mobile path is a Catmull-Rom with tension 0.25 so it stays near the straight line between endpoints.
 
 | chapter | landmark boxes | view |
@@ -196,11 +199,11 @@ Mobile means `(max-width: 759.98px), (max-aspect-ratio: 1/1)` (CSS) and `isMobil
 ## Canvas textures (drawn at runtime; the only image files are the badge owls)
 
 - **Monitor screen** (1024 x 580): dark editor-like UI in JetBrains Mono, a menubar with "~/devansh" and the live desk clock ("Desk 02:14"), title "now building", five project tiles (name + one short line + LIVE or OPEN SOURCE tag). Tile rectangles are known in UV space so a raycast UV maps to a tile.
-- **ID badges** (512 x 820 each): card white, a plain ink-coloured band (no company logos, no brand colours), the topic as plain text ("Payments", "Merchants", "Trading"), "Devansh", one short line, and a 252 x 252 comic drawing in a rounded ink frame.
+- **ID badges** (512 x 820 each): card white, a plain ink-coloured band (no company logos, no brand colours), the company name as plain text ("Aspire", "Paytm", "Addepar"), "Devansh", the role and dates, and a 252 x 252 comic drawing in a rounded ink frame.
   - The drawing is one character in three moods, a night owl developer in a hoodie, inked comic style (thick #1e2531 outlines, flat colour, one shade tone, halftone background): `images/badge-owl-payments.svg` (wide awake at 2am, headphones, steaming mug, amber), `images/badge-owl-merchants.svg` (winking, thumbs up, "hoot!" speech bubble, blue), `images/badge-owl-trading.svg` (round glasses, oversized hoodie, pencil behind an ear tuft, sticky yellow). Each SVG is 432 x 432 with no external fonts or images. If one fails to load, the slot shows a plain "D" tile.
 - **Notepad**: lined paper, handwriting-like text in Hanken Grotesk italic: "Client work: nutrition store + gym (Django, AWS), portfolio mgmt auth (Spring, Okta, JWT)".
 - **Sticky notes**: the writing titles, shortened, in a marker-like weight.
-- **Phone screen** (360 x 760): a contact list (X, GitHub, Buy me a coffee) in three tall rows, rows known in UV space.
+- **Phone screen** (360 x 760): a contact list (X, LinkedIn, GitHub, Buy me a coffee) in four tall rows, rows known in UV space.
 - **Desk wood**: procedural grain (layered sine + noise streaks) at 1024 x 512, sRGB; a roughness variant (linear).
 - **Keycap legends**: a small atlas; the home row spells nothing cute, plain QWERTY.
 

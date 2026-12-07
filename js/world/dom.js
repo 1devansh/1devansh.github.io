@@ -105,10 +105,13 @@ export function readDeskData() {
     };
   });
   const jobs = Array.from(document.querySelectorAll('#work [data-hotspot^="badge:"]')).map((li) => {
+    const meta = text(li.querySelector('.meta'));
+    const cut = meta.lastIndexOf(', ');
     return {
       id: li.dataset.hotspot.slice(6),
-      topic: text(li.querySelector('h3')),
-      line: text(li.querySelector('.meta'))
+      company: text(li.querySelector('h3')),
+      role: cut > 0 ? meta.slice(0, cut) : meta,
+      dates: cut > 0 ? meta.slice(cut + 2) : ''
     };
   });
   const notes = Array.from(document.querySelectorAll('#writing [data-hotspot^="note:"]')).map((li) => {
