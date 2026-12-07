@@ -1,0 +1,107 @@
+{
+  "_readme": "Content for the monitor on the home page. Add a folder or an item here and it shows up on the screen. Item fields: id, name, tag (live | open-source | in-progress | private), year, stack, summary, details (optional, plain text paragraphs), links (optional list of {label, url}), install (optional list of {label, command}).",
+  "folders": [
+    {
+      "id": "projects",
+      "label": "projects",
+      "title": "What I'm building right now",
+      "intro": "Everything here is live, so go try it. I post the progress on X as I go.",
+      "items": [
+        {
+          "id": "telegraphese",
+          "name": "Telegraphese",
+          "tag": "live",
+          "year": "2026",
+          "stack": "Next.js, MCP",
+          "summary": "A telegraph office for your prompts. You pay per word like it's 1866 and every message gets read back. Built for Kiroween 2026.",
+          "details": ["Compress a prompt, read it back, restore it."],
+          "links": [
+            { "label": "Try it", "url": "https://telegraphese.vercel.app" },
+            { "label": "Code", "url": "https://github.com/1devansh/telegraphese" }
+          ]
+        },
+        {
+          "id": "last-brand-standing",
+          "name": "Last Brand Standing",
+          "tag": "live",
+          "year": "2026",
+          "stack": "Next.js",
+          "summary": "One spot on the internet. Bids start at $1, anyone can take it by outbidding the brand on it, and the whole page becomes the brand that holds it.",
+          "links": [{ "label": "Try it", "url": "https://last-brand-standing.vercel.app" }]
+        },
+        {
+          "id": "start-search-fix",
+          "name": "Start Search fix",
+          "tag": "live",
+          "year": "2026",
+          "stack": "HTML, PowerShell",
+          "summary": "A fix guide for one annoying Windows 11 bug: apps that won't open from Search unless you run them as admin.",
+          "details": ["A guide plus a checker script."],
+          "links": [
+            { "label": "Read it", "url": "https://1devansh.github.io/start-search-fix/" },
+            { "label": "Code", "url": "https://github.com/1devansh/start-search-fix" }
+          ]
+        },
+        {
+          "id": "chrome-profile-router",
+          "name": "chrome-profile-router",
+          "tag": "open-source",
+          "year": "2026",
+          "stack": "Claude Code mod",
+          "summary": "Makes Claude in Chrome use the right Chrome profile, so it stops reaching for your work account when you meant your personal one.",
+          "details": ["It names each browser by its profile and routes tasks by your rules."],
+          "links": [{ "label": "Code", "url": "https://github.com/1devansh/chrome-profile-router" }]
+        },
+        {
+          "id": "tab-sweep",
+          "name": "Tab Sweep",
+          "tag": "open-source",
+          "year": "2026",
+          "stack": "Chrome extension",
+          "summary": "A Chrome extension that closes tabs you've stopped looking at, the oldest ones when you have too many, and duplicates.",
+          "links": [{ "label": "Code", "url": "https://github.com/1devansh/tab-sweep" }]
+        }
+      ]
+    },
+    {
+      "id": "claude-skills",
+      "label": "claude-skills",
+      "title": "My Claude Code skills and mods",
+      "intro": "My own Claude Code skills and mods, packaged as a plugin marketplace. The repo is private for now, so they install only for people who have access to it.",
+      "items": [
+        {
+          "id": "delegate",
+          "name": "delegate",
+          "tag": "private",
+          "stack": "Claude Code skill",
+          "summary": "Turns the lead Claude model into an orchestrator. It plans the work, writes task tickets, hands each one to a cheaper worker CLI (Kiro CLI by default), then reviews the diff and runs the tests itself before accepting it.",
+          "details": ["A window per worker shows what it reads, writes and runs, live. This site's redesign was built this way."],
+          "install": [{ "label": "In Claude Code", "command": "/plugin install delegate --marketplace 1devansh/claude-skills" }]
+        },
+        {
+          "id": "delegate-board",
+          "name": "delegate-board",
+          "tag": "private",
+          "stack": "Claude Code mod",
+          "summary": "Adds a Delegate board pane and a status line, so you can see each ticket's stage, the live worker log, time and credits used.",
+          "install": [{ "label": "In Claude Code", "command": "/plugin install delegate-board --marketplace 1devansh/claude-skills" }]
+        }
+      ]
+    },
+    {
+      "id": "on-the-desk",
+      "label": "on-the-desk",
+      "title": "Still on the desk",
+      "intro": "Private for now. Ask me about any of them.",
+      "items": [
+        { "id": "synapse", "name": "Synapse", "tag": "in-progress", "stack": "Tauri, TypeScript", "summary": "A local-first desktop app for long-running AI work. A project is a graph of conversations you can branch, connect and revisit, with the context you're sending visible before every prompt." },
+        { "id": "trustresume", "name": "TrustResume", "tag": "in-progress", "summary": "A hosted resume where each line is confirmed by someone at the company the work was done for." },
+        { "id": "pixel-wall", "name": "Pixel Wall", "tag": "in-progress", "summary": "A 100 by 100 wall of ad space. Drag out a block, see a live price, and claim it with a name, colour or logo and a link." },
+        { "id": "momentum", "name": "Momentum", "tag": "in-progress", "stack": "Expo, React Native", "summary": "A personal growth app that turns inspiration into small daily challenges, with a character that grows as you keep going." },
+        { "id": "content-engine", "name": "content-engine", "tag": "in-progress", "summary": "An automated content loop that researches, scripts and makes videos, with me approving on Telegram at the two moments that matter." },
+        { "id": "strata", "name": "Strata", "tag": "in-progress", "summary": "A brand-aware creative autopilot built for the Gemini 3 hackathon. It reads brand assets and generates layered, editable creatives." },
+        { "id": "pdf-to-italian", "name": "PDF to Italian", "tag": "in-progress", "summary": "A desktop app that turns certified English financial PDFs into formatted Italian Word documents." }
+      ]
+    }
+  ]
+}

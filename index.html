@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Devansh</title>
+  <meta name="description" content="Devansh, backend engineer. Payments by day, small things shipped after work.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b0e13">
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500..800&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/home.css">
+  <link rel="stylesheet" href="/css/screen.css">
+  <link rel="modulepreload" href="/lib/three.bundle.min.js">
+</head>
+<body>
+  <a class="skip" href="#top-copy">Skip to content</a>
+  <canvas id="world" aria-hidden="true"></canvas>
+
+  <header class="topbar">
+    <a class="topbar__name" href="#top">Devansh</a>
+    <nav class="topbar__nav" aria-label="Main">
+      <a href="/projects/">Projects</a>
+      <a href="/writing/">Writing</a>
+      <a href="#contact">Say hi</a>
+    </nav>
+    <time class="topbar__clock" data-clock>Desk</time>
+  </header>
+
+  <nav class="rail" aria-label="Chapters">
+    <ol>
+      <li><a href="#top" aria-current="true"><span>01</span> Desk</a></li>
+      <li><a href="#now"><span>02</span> Now building</a></li>
+      <li><a href="#work"><span>03</span> Day job</a></li>
+      <li><a href="#writing"><span>04</span> Writing</a></li>
+      <li><a href="#toolbox"><span>05</span> Toolbox</a></li>
+      <li><a href="#contact"><span>06</span> Say hi</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <section class="chapter chapter--left" id="top" data-cam aria-labelledby="top-title">
+      <div class="copy" id="top-copy">
+        <h1 id="top-title">Hey, I'm Devansh</h1>
+        <p>I build backend systems for payments by day. After work I build small things and ship them, mostly tools for people who build with AI.</p>
+        <p class="quiet">This is my desk at 2am. Scroll and have a look around :)</p>
+      </div>
+    </section>
+
+    <section class="chapter chapter--right" id="now" data-cam aria-labelledby="now-title">
+      <div class="copy">
+        <h2 id="now-title">What I'm building right now</h2>
+        <p>Everything here is live, so go try it. I post the progress on X as I go.</p>
+        <ul class="items items--projects">
+          <li data-hotspot="tile:telegraphese">
+            <h3>Telegraphese</h3>
+            <p>A telegraph office for your prompts. You pay per word like it's 1866 and every message gets read back. Built for Kiroween 2026.</p>
+            <p class="item-links"><a href="https://telegraphese.vercel.app" target="_blank" rel="noopener">Try it</a> <a href="https://github.com/1devansh/telegraphese" target="_blank" rel="noopener">Code</a></p>
+          </li>
+          <li data-hotspot="tile:last-brand-standing">
+            <h3>Last Brand Standing</h3>
+            <p>One spot on the internet. Bids start at $1, anyone can take it by outbidding the brand on it, and the whole page becomes the brand that holds it.</p>
+            <p class="item-links"><a href="https://last-brand-standing.vercel.app" target="_blank" rel="noopener">Try it</a></p>
+          </li>
+          <li data-hotspot="tile:start-search-fix">
+            <h3>Start Search fix</h3>
+            <p>A fix guide for one annoying Windows 11 bug: apps that won't open from Search unless you run them as admin.</p>
+            <p class="item-links"><a href="https://1devansh.github.io/start-search-fix/" target="_blank" rel="noopener">Read it</a> <a href="https://github.com/1devansh/start-search-fix" target="_blank" rel="noopener">Code</a></p>
+          </li>
+          <li data-hotspot="tile:chrome-profile-router">
+            <h3>chrome-profile-router</h3>
+            <p>Makes Claude in Chrome use the right Chrome profile, so it stops reaching for your work account when you meant your personal one.</p>
+            <p class="item-links"><a href="https://github.com/1devansh/chrome-profile-router" target="_blank" rel="noopener">Code</a></p>
+          </li>
+          <li data-hotspot="tile:tab-sweep">
+            <h3>Tab Sweep</h3>
+            <p>A Chrome extension that closes tabs you've stopped looking at, the oldest ones when you have too many, and duplicates.</p>
+            <p class="item-links"><a href="https://github.com/1devansh/tab-sweep" target="_blank" rel="noopener">Code</a></p>
+          </li>
+        </ul>
+        <p class="screen-open"><button type="button" class="link-button" data-screen-open="" aria-haspopup="dialog">Open the screen</button></p>
+        <p class="more"><a href="/projects/">See everything I'm working on</a></p>
+      </div>
+    </section>
+
+    <section class="chapter chapter--left" id="work" data-cam aria-labelledby="work-title">
+      <div class="copy">
+        <h2 id="work-title">The day job</h2>
+        <p>By day I work on backend systems where things really can't break.</p>
+        <ul class="items items--jobs">
+          <li data-hotspot="badge:payments">
+            <details name="jobs" open>
+              <summary><h3>Payments</h3><span class="meta">Getting money where it should go</span></summary>
+              <ul class="points">
+                <li>Built backend systems that keep customers' money safe and separate</li>
+                <li>Designed large payouts on Temporal that split up, run in parallel and settle as one</li>
+                <li>Built a cash ledger for daily reconciliation</li>
+                <li>Extended a config-driven payment engine with fees and currency exchange</li>
+              </ul>
+            </details>
+          </li>
+          <li data-hotspot="badge:merchants">
+            <details name="jobs">
+              <summary><h3>Merchants</h3><span class="meta">Helping shops get up and running</span></summary>
+              <ul class="points">
+                <li>Built and maintained read-heavy microservices behind merchant onboarding</li>
+                <li>Built a database-driven preference framework, so new flows need less code</li>
+                <li>Made currency conversion markups configurable</li>
+              </ul>
+            </details>
+          </li>
+          <li data-hotspot="badge:trading">
+            <details name="jobs">
+              <summary><h3>Trading</h3><span class="meta">Keeping portfolios in balance</span></summary>
+              <ul class="points">
+                <li>Built a trading and rebalancing platform, from the first build through beta to live</li>
+                <li>Built the rebalancing engine that generates trade recommendations</li>
+                <li>Made the rebalancing workflow faster with fewer network calls</li>
+                <li>Used a compute DAG to split problems into reusable components</li>
+                <li>Encrypted personal data, and built dashboards and alerts</li>
+                <li>Mentored junior developers</li>
+              </ul>
+            </details>
+          </li>
+          <li data-hotspot="notepad">
+            <details name="jobs">
+              <summary><h3>Client work</h3></summary>
+              <ul class="points">
+                <li>Built a nutrition store and gym platform in Django on AWS, with a loyalty system that lifted repeat purchases by 60%</li>
+                <li>Built the auth and entitlements layer for a portfolio management system with Spring Security, Okta SSO and JWT</li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+        <p class="quiet">I'd rather build something simple that scales than something clever that breaks under pressure.</p>
+      </div>
+    </section>
+
+    <section class="chapter chapter--right" id="writing" data-cam aria-labelledby="writing-title">
+      <div class="copy">
+        <h2 id="writing-title">Things I've written</h2>
+        <p>Notes from work, mostly Java and backend stuff, plus the odd opinion.</p>
+        <ul class="posts">
+          <li data-hotspot="note:virtual-threads-pinning"><a href="/writing/#virtual-threads-pinning">Virtual threads and synchronized blocks don't mix</a> <time datetime="2026-02-24">24 Feb 2026</time></li>
+          <li data-hotspot="note:ai-makes-it-harder-to-learn"><a href="/writing/#ai-makes-it-harder-to-learn">AI makes it harder to learn when you're starting out</a> <time datetime="2026-02-20">20 Feb 2026</time></li>
+          <li data-hotspot="note:jooq-over-hibernate"><a href="/writing/#jooq-over-hibernate">Why I reach for jOOQ over Hibernate for read-heavy services</a> <time datetime="2026-02-12">12 Feb 2026</time></li>
+          <li data-hotspot="note:gc-pause-debugging"><a href="/writing/#gc-pause-debugging">Tracking down a 200ms GC pause in a latency-sensitive service</a> <time datetime="2026-01-30">30 Jan 2026</time></li>
+          <li data-hotspot="note:record-classes-dtos"><a href="/writing/#record-classes-dtos">Java records as DTOs: the gotcha with Jackson and no-arg constructors</a> <time datetime="2026-01-18">18 Jan 2026</time></li>
+        </ul>
+        <p class="more"><a href="/writing/">All writing</a></p>
+      </div>
+    </section>
+
+    <section class="chapter chapter--right" id="toolbox" data-cam aria-labelledby="toolbox-title">
+      <div class="copy">
+        <h2 id="toolbox-title">What's in the tray</h2>
+        <dl class="tray">
+          <div data-hotspot="tray:ai"><dt>AI</dt><dd>Claude Code (my own skills, mods and hooks), agent orchestration with worker CLIs like Kiro, MCP servers, LLM APIs and tool calling, Cursor</dd></div>
+          <div data-hotspot="tray:pens"><dt>Languages and frameworks</dt><dd>Go, Java, PHP, Python, Gin, Laravel, Spring Boot, Quarkus, Vert.x, Hibernate, jOOQ, Django</dd></div>
+          <div data-hotspot="tray:usb"><dt>Data and messaging</dt><dd>PostgreSQL, MySQL, Redis, Kafka, Temporal</dd></div>
+          <div data-hotspot="tray:cable"><dt>Cloud and DevOps</dt><dd>AWS (EC2, S3, SNS, SQS, Secrets Manager), Docker, Kubernetes, Datadog, Sumo Logic</dd></div>
+          <div data-hotspot="tray:screwdriver"><dt>Architecture and payments</dt><dd>microservices, REST APIs, compute DAGs, multithreading, idempotent payments, safeguarding, ISO 20022</dd></div>
+          <div><dt>Build and tooling</dt><dd>Git, Gradle, Maven</dd></div>
+          <div><dt>Testing</dt><dd>TDD, JUnit, TestNG, Mockito, PHPUnit, Go testing, WireMock, Pact</dd></div>
+          <div><dt>Machine learning</dt><dd>PyTorch, TensorFlow, OpenCV</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="chapter chapter--left" id="contact" data-cam aria-labelledby="contact-title">
+      <div class="copy">
+        <h2 id="contact-title">Say hi</h2>
+        <p>X is the best way to reach me. I'm there most days, posting what I'm building. <span data-hotspot="mug">If something here helped you, you can buy me a coffee :)</span></p>
+        <ul class="contacts" data-hotspot="phone">
+          <li><span>X</span> <a href="https://x.com/1DevanshBuilds" target="_blank" rel="noopener">@1DevanshBuilds</a></li>
+          <li><span>GitHub</span> <a href="https://github.com/1devansh" target="_blank" rel="noopener">1devansh</a></li>
+          <li><span>Buy me a coffee</span> <a href="https://buymeacoffee.com/1devanshbuilds" target="_blank" rel="noopener">1devanshbuilds</a></li>
+        </ul>
+        <footer class="footer">&copy; 2026 Devansh</footer>
+      </div>
+    </section>
+  </main>
+
+  <script src="/lib/scroll-conductor.js"></script>
+  <script type="module" src="/js/world/main.js"></script>
+</body>
+</html>

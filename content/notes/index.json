@@ -1,0 +1,22 @@
+[
+  {
+    "file": "virtual-threads-pinning.md",
+    "title": "Virtual threads and synchronized blocks don't mix",
+    "date": "2026-02-24"
+  },
+  {
+    "file": "jooq-over-hibernate.md",
+    "title": "Why I reach for jOOQ over Hibernate for read-heavy services",
+    "date": "2026-02-12"
+  },
+  {
+    "file": "gc-pause-debugging.md",
+    "title": "Tracking down a 200ms GC pause in a latency-sensitive service",
+    "date": "2026-01-30"
+  },
+  {
+    "file": "record-classes-dtos.md",
+    "title": "Java records as DTOs: the gotcha with Jackson and no-arg constructors",
+    "date": "2026-01-18"
+  }
+]

@@ -1,0 +1,14 @@
+
+# worker run logs
+.delegate/runs/
+
+# orchestration and design-tool scratch (never served)
+.delegate/
+.impeccable/drafts/
+.impeccable/payload*.json
+.impeccable/mocks/
+.impeccable/questions/
+.impeccable/review/
+.impeccable/
+# local design notes, kept out of the public Pages build
+PRODUCT.md
